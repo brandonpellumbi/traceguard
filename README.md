@@ -14,6 +14,14 @@ TraceGuard is a local-first security log analyzer. It parses web access logs, ap
 
 ```bash
 cd traceguard
+./run.sh
+```
+
+That runs the tests, starts the local server, and prints the URL.
+
+Manual commands:
+
+```bash
 python3 -m unittest discover -s tests
 python3 server.py
 ```
