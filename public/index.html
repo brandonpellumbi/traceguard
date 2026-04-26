@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TraceGuard</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p>Security log analyzer</p>
+        <h1>TraceGuard</h1>
+      </div>
+      <div class="actions">
+        <button id="loadSample">Load sample</button>
+        <button id="analyze" class="primary">Analyze</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="input-zone">
+        <label for="logInput">Log input</label>
+        <textarea id="logInput" spellcheck="false"></textarea>
+      </section>
+
+      <section class="output-zone">
+        <section id="metrics" class="metrics"></section>
+
+        <section class="visuals">
+          <div class="panel">
+            <div class="section-title">
+              <h2>Risk By IP</h2>
+              <span>top sources</span>
+            </div>
+            <canvas id="riskChart" width="760" height="260"></canvas>
+          </div>
+          <div class="panel">
+            <div class="section-title">
+              <h2>Status Mix</h2>
+              <span>response codes</span>
+            </div>
+            <canvas id="statusChart" width="760" height="260"></canvas>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-title">
+            <h2>Findings</h2>
+            <span id="findingCount">0 alerts</span>
+          </div>
+          <div id="findings" class="findings"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-title">
+            <h2>Timeline</h2>
+            <span id="timelineCount">0 events</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>IP</th>
+                  <th>Method</th>
+                  <th>Path</th>
+                  <th>Status</th>
+                  <th>User Agent</th>
+                </tr>
+              </thead>
+              <tbody id="timeline"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
