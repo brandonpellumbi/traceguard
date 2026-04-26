@@ -45,9 +45,20 @@ class TraceGuardHandler(SimpleHTTPRequestHandler):
 
 
 def main():
-    port = 4181
-    server = ThreadingHTTPServer(("127.0.0.1", port), TraceGuardHandler)
+    preferred_port = 4181
+    for port in range(preferred_port, preferred_port + 20):
+        try:
+            server = ThreadingHTTPServer(("127.0.0.1", port), TraceGuardHandler)
+            break
+        except OSError as exc:
+            if exc.errno in (48, 98):
+                continue
+            raise
+    else:
+        raise OSError(f"No open port found from {preferred_port} to {preferred_port + 19}")
+
     print(f"TraceGuard running at http://127.0.0.1:{port}")
+    print("Press Ctrl+C to stop.")
     server.serve_forever()
 
 

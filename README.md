@@ -18,7 +18,7 @@ python3 -m unittest discover -s tests
 python3 server.py
 ```
 
-Then open `http://localhost:4181`.
+The server prints the exact local URL and keeps running until you press `Ctrl+C`. It starts on `http://127.0.0.1:4181`, or the next open port if that one is busy.
 
 CLI:
 
